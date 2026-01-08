@@ -12,11 +12,23 @@ body {
 }
 @media screen and (min-width: 768px) {
   body {
-    background-image: url(images/bg-desktop.png);
-    background-size: 100% 50%;
+    background-image: none;
     background-color: hsl(229, 57%, 11%);
     background-position: bottom;
     background-size: contain;
+  }
+  body:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50vh; /* 50% of viewport height */
+    background-image: url(images/bg-desktop.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -1; /* Keeps the image behind your content */
   }
 }
 
@@ -146,7 +158,7 @@ body {
     right: 2rem;
     transform: translateY(-50%);
   }
-  .card2 .storage-remain :after {
+  .card2 .storage-remain::after {
     content: "";
     position: absolute;
     width: 0;
